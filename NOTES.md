@@ -78,10 +78,18 @@ asses its progress.
 
 Use agents for open ended problems where you cant predict the required number of steps
 
+Resources:
+https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro
+https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+https://www.anthropic.com/research/building-effective-agents
+
 -------------------------------------------------------
 
 Building:
 - created the pyproject.toml file (configuration file, stores metadata, dependencies, etc)
 - installed MCP Python SDK (Python library for building servers and clients that use MCP)
 - created server.py (backend entry point for Python app, gets network requests from client and sends back response)
+
+Resources:
+https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server 
 
