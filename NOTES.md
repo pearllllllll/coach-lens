@@ -93,3 +93,5 @@ Building:
 Resources:
 https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server 
 
+- wrote three coach profiles in json using claude-written schema, asking claude code to analyze research papers and draft the schema for each one.
+- each file for each coach includes id, name, lens, source, principles, questions, red flags, and how to critque. 
