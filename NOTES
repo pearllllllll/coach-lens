@@ -1,0 +1,77 @@
+Research before building: 
+
+What is MCP (Model Context Protocol):
+Connects AI applications to external systems
+AI applications can connect to data sources, tools, and workflows, letting them access information and perform tasks
+How MCP benefits:
+Devs - saves them time 
+AI applications/agents - gives them access to a lot of data so they can continue improving
+users - automates their tasks for them, making it easier 
+-----------------------------------------------------
+Tool Use with Claude:
+Tool use lets Claude call functions that you define or that Anthropic already provides. 
+Determines whether to call a tool based on user’s request and tools description
+example using a web search tool that anthropic runs:
+client = anthropic.Anthropic()
+response = client.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=4096,
+    tools=[{"type": "web_search_20260209", "name": "web_search"}],
+    messages=[{"role": "user", "content": "What is the latest on the Mars rover?"}],
+)
+print(response.content)
+
+Client tools (user or anthropic defined): run in your application. your code runs the operation and sends back a tool_result
+Server tools: run on anthropics infrastructure. you see the results directly without handling execution. 
+ex. web_search, web_fetch
+
+When Claude uses tools:
+With the default too, Claude determines each time whether to use a tool or respond directly. 
+If it decides that the task applies to the tool’s capability, then it uses the tool. Otherwise, it responds directly
+
+Or, you can tell claude to always use a tool before responding, or to have it use its judgement first on whether a tool is needed
+------------------------------------------------
+Building Effect Agents (Anthropic):
+
+Workflows vs Agents
+Workflows - are systems where LLMS and tools are planned through predefined code paths
+Agents - are systems where LLMs dynamically direct their own processes and tool usage, 
+          maintaining control over how they accomplosh tasks
+
+If your LLM has more complexity, heres how to determine which to use:
+workflows: offer predictability and consistency for defined tasks
+agents: when flexibility and model-driven decision-making is needed at scale
+
+Augmented LLM
+
+Workflow: Prompt Chaining
+Prompt chaining breaks down a task into a sequence of steps, where each LLM call processes 
+the input of the previous one
+Use in sutations when task can be easily broken down into parts
+
+Workflow: Routing
+Classifies an input and directs it to a follow up task. Separation of concerns and building more specialized prompts
+Use for complex tasks where there are specific categories that should be handled separately
+
+Workflow: Parallelization (What I need for this project)
+Working simultaneously on a task in two variations:
+- Sectioning: breaking a task into independent subtasks that run in parallel
+- Voting: Running the same task multiple times to get different outputs
+Use when divided subtasks can be run at the same time, or when you need multiple perspectives (What I need for this project)
+
+Workflow: Orchestrator-workers
+A central LLM breaks down tasks, delegates them to worker LLMs and then synthesizes their results
+Use for complex tasks when you cnat predict the subtasks needed
+
+Workflow: Evaluator-optimizer
+One LLM call generates a response while another provides evaluation and feedback in a loop
+Use when we have clear evaluation criteria and when refining iteratively is good
+
+
+Agents
+Begin their work with a command from user. Once task is clear, the agent plans and operates by itself, asking user for clarification
+if needed. During the exection, its important for the agent to check in with the environment at each step to 
+asses its progress. 
+
+Use agents for open ended problems where you cant predict the required number of steps
+
