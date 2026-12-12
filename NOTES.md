@@ -9,7 +9,6 @@ Devs - saves them time
 AI applications/agents - gives them access to a lot of data so they can continue improving
 users - automates their tasks for them, making it easier
 
------------------------------------------------------
 
 **Tool Use with Claude:**
 Tool use lets Claude call functions that you define or that Anthropic already provides. 
@@ -34,7 +33,6 @@ If it decides that the task applies to the tool’s capability, then it uses the
 
 Or, you can tell claude to always use a tool before responding, or to have it use its judgement first on whether a tool is needed
 
-------------------------------------------------
 
 **Building Effect Agents (Anthropic):**
 
@@ -79,4 +77,11 @@ if needed. During the exection, its important for the agent to check in with the
 asses its progress. 
 
 Use agents for open ended problems where you cant predict the required number of steps
+
+-------------------------------------------------------
+
+Building:
+- created the pyproject.toml file (configuration file, stores metadata, dependencies, etc)
+- installed MCP Python SDK (Python library for building servers and clients that use MCP)
+- created server.py (backend entry point for Python app, gets network requests from client and sends back response)
 
