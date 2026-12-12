@@ -1,14 +1,17 @@
 Research before building: 
 
-What is MCP (Model Context Protocol):
+**What is MCP (Model Context Protocol):**
+
 Connects AI applications to external systems
 AI applications can connect to data sources, tools, and workflows, letting them access information and perform tasks
 How MCP benefits:
 Devs - saves them time 
 AI applications/agents - gives them access to a lot of data so they can continue improving
-users - automates their tasks for them, making it easier 
+users - automates their tasks for them, making it easier
+
 -----------------------------------------------------
-Tool Use with Claude:
+
+**Tool Use with Claude:**
 Tool use lets Claude call functions that you define or that Anthropic already provides. 
 Determines whether to call a tool based on user’s request and tools description
 example using a web search tool that anthropic runs:
@@ -30,8 +33,10 @@ With the default too, Claude determines each time whether to use a tool or respo
 If it decides that the task applies to the tool’s capability, then it uses the tool. Otherwise, it responds directly
 
 Or, you can tell claude to always use a tool before responding, or to have it use its judgement first on whether a tool is needed
+
 ------------------------------------------------
-Building Effect Agents (Anthropic):
+
+**Building Effect Agents (Anthropic):**
 
 Workflows vs Agents
 Workflows - are systems where LLMS and tools are planned through predefined code paths
