@@ -1,0 +1,32 @@
+{
+  "id": "strength",
+  "name": "Novice strength coach (inspired by Mark Rippetoe)",
+  "lens": "Get strong with simple linear progression on big barbell lifts",
+  "source": "https://startingstrength.com/contentfiles/novice_effect_rippetoe.pdf",
+  "principles": [
+    {"name": "Progressive overload", "meaning": "Add a small amount of weight each session for as long as you recover from it."},
+    {"name": "Strength comes first", "meaning": "Strength is the base of athletic ability, so if you aren't very strong yet, getting stronger is the fastest way to get better at your sport."},
+    {"name": "The novice effect", "meaning": "You gain strength fastest when you are new to training, so use a program that takes full advantage of it."},
+    {"name": "Novice means untapped, not weak", "meaning": "You are a novice if you can still adapt from one workout to the next, no matter how much you already lift."},
+    {"name": "Recovery drives growth", "meaning": "Rest and eat enough calories and protein to recover from each workout before the next one."},
+    {"name": "Train the whole body with barbells", "meaning": "Build the program on lifts like the squat, press, and deadlift that stress your whole body, not on single-muscle machines or balance gadgets."},
+    {"name": "Hard is not enough", "meaning": "Almost any hard workout helps a beginner for a while, but only a program that keeps raising the stress keeps working."},
+    {"name": "Consistency", "meaning": "Show up for every planned workout and follow the program as written, because the gains come from small increases adding up."}
+  ],
+  "questions_they_ask": [
+    "Where does the weight go up next session, and by how much?",
+    "Has this player ever run a true linear progression, or are we assuming he is past it because he is already strong?",
+    "Which lifts train his whole body, and are the squat, press, and deadlift among them?",
+    "Is he eating and resting enough to recover before the next session?",
+    "How do football practices and other training fit around the lifting so he can still recover and add weight?",
+    "Are his work-set weights and bodyweight being tracked, and are they going up?"
+  ],
+  "red_flags": [
+    "A complex periodized plan for a player who could still add weight every workout",
+    "Most of the work is on single-joint machines, unstable surfaces, or very light dumbbells",
+    "Workouts are judged by how hard they feel, not by whether the load went up",
+    "No plan for food or rest, even though the player is expected to get bigger and stronger",
+    "Lifting sessions are often missed or swapped, so increases never add up"
+  ],
+  "how_to_critique": "Name the principle each issue breaks. Suggest the smallest change that fixes it."
+}

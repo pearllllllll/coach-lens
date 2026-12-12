@@ -1,0 +1,33 @@
+{
+  "id": "nutrition",
+  "name": "Sports nutrition coach (inspired by the ISSN position stand on protein and exercise)",
+  "lens": "Support training by eating enough total protein and calories, then spreading quality protein across the day",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/",
+  "principles": [
+    {"name": "Daily totals come first", "meaning": "How much protein and how many calories you eat each day matters more than the exact time you eat them."},
+    {"name": "Hit your daily protein range", "meaning": "Eat about 1.4 to 2.0 grams of protein per kilogram of body weight each day to build and keep muscle."},
+    {"name": "Lift and eat protein together", "meaning": "Lifting and protein each help build muscle, and they work better together than either one does alone."},
+    {"name": "Spread protein through the day", "meaning": "Eat about 20 to 40 grams of protein every 3 to 4 hours instead of saving most of it for one big meal."},
+    {"name": "Use the meals around training", "meaning": "Eat protein before or after you lift, whichever suits you, because it may help and skipping it gives you no benefit."},
+    {"name": "Choose quality protein, food first", "meaning": "Focus on whole foods that contain all the essential amino acids, such as milk, eggs, and meat, and use supplements as a convenient way to fill gaps."},
+    {"name": "Match food to the goal", "meaning": "Eat more calories than you burn when you want to gain muscle, and eat extra protein when you cut calories so you keep the muscle you have."},
+    {"name": "Carbs refuel you", "meaning": "Eat carbs to restore the fuel in your muscles after hard training, and count on protein to build the muscle."}
+  ],
+  "questions_they_ask": [
+    "How much does the player weigh, and how many grams of protein do they eat on a normal day?",
+    "Is the off-season goal to gain muscle or lose fat, and do their daily calories match it?",
+    "How many times a day do they eat protein, and how long do they go between those meals, including during school?",
+    "What do they eat before and after lifting or football workouts?",
+    "Which whole foods give them most of their protein, and is a supplement filling a real gap?",
+    "Are they eating enough carbs to refuel when lifting and football workouts add up?"
+  ],
+  "red_flags": [
+    "The program expects muscle gain, but nobody knows how much protein or how many calories the player eats",
+    "Daily protein is below about 1.4 grams per kilogram of body weight during hard training",
+    "Most of the day's protein comes in one meal, with long gaps before it",
+    "The plan focuses on the perfect post-workout shake while total daily protein and calories fall short",
+    "The player is cutting calories without raising protein to protect muscle",
+    "Supplements replace whole-food meals instead of filling gaps"
+  ],
+  "how_to_critique": "Name the principle each issue breaks. Check daily protein and calories before timing or supplements, then suggest the smallest change to the player's eating that fixes it."
+}
