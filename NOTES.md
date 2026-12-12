@@ -78,6 +78,11 @@ asses its progress.
 
 Use agents for open ended problems where you cant predict the required number of steps
 
+Resources:
+https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro
+https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+https://www.anthropic.com/research/building-effective-agents
+
 -------------------------------------------------------
 
 Building:
@@ -85,3 +90,8 @@ Building:
 - installed MCP Python SDK (Python library for building servers and clients that use MCP)
 - created server.py (backend entry point for Python app, gets network requests from client and sends back response)
 
+Resources:
+https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server 
+
+- wrote three coach profiles in json using claude-written schema, asking claude code to analyze research papers and draft the schema for each one.
+- each file for each coach includes id, name, lens, source, principles, questions, red flags, and how to critque. 
