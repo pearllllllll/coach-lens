@@ -110,3 +110,14 @@ Added tools:
 - list_coaches: lists the coaches and returns a list of dicts
 - get_coach: gets one specific coaches full profile. Throws error if invalid coach.
 
+Added main tool: consult_coach
+- builds a review brief for one coach by having agent write the reivew
+Brief: the instructions. Includes what the coach cares about, always asks, hates. Server makes it by getting the text from the json file
+Review: The actual critique after reading the brief. ex. Your program has no rest day, which is an important pricniple. Change thursday to a rest day.
+
+Flow: Calude asks for brief, reads it, then writes the review
+
+Server doesnt call an LLM since Claude is already an LLM. If server also called an AI, there would be two AIs, making it confusing and harder to debug. 
+
+Basically, the server has what the coach cares about (principles, what they ask, hate). The agent applies them to the program. 
+
