@@ -103,10 +103,79 @@ coach profiles:
 - each file for each coach includes id, name, lens, source, principles, questions, red flags, and how to critque.
 - Used json files so that others can edit them too, such as the coaches themselves if they want to change anything
 - If a coach is added later, that just means adding another file
+- Principle: what the coach believes
+- Quetion: What they ask to check it
+- Red Flag: The actual sign that the principle is being broken 
 
 Added tools:
 - added list_coaches get_coach tools and load_coaches function
 - load_coaches: reads each coach profile into a dict and returns the dict. The keys are string ids and the values are dict profiles. 
 - list_coaches: lists the coaches and returns a list of dicts
 - get_coach: gets one specific coaches full profile. Throws error if invalid coach.
+
+Added main tool: consult_coach
+- builds a review brief for one coach by having agent write the reivew
+Brief: the instructions. Includes what the coach cares about, always asks, hates. Server makes it by getting the text from the json file
+Review: The actual critique after reading the brief. ex. Your program has no rest day, which is an important pricniple. Change thursday to a rest day.
+
+Flow: Calude asks for brief, reads it, then writes the review
+
+Server doesnt call an LLM since Claude is already an LLM. If server also called an AI, there would be two AIs, making it confusing and harder to debug. 
+
+Basically, the server has what the coach cares about (principles, what they ask, hate). The agent applies them to the program. 
+
+Testing:
+Created a program with 8 deliberate flaws hidden:
+    - Using the same weights every week
+    - 30 sets of back and
+      no calf work
+    - no work is made to measure the muscle size itself
+    - rigorous training
+      schedule with no rest days
+    - programs skipped sometimes
+    - protein goal is sub
+      50grams
+    - all protein is consumed in one big dinner
+    - minimal carbs are eaten
+
+ Ran program to see how many flaws were caught:
+
+ Run 1 (with server):
+ - Biggest problems are too little protein and weights not increasing
+ - All coaches agree protein is too low, carbs need to be consumed, plan is too fixed, tracking isn't adequate, back work is too much, missed lifts
+ - Proposed changes (summarized):
+    - get protein to 115-125g a day, spread over 3-4 meals (nutrition, strength)
+    - Add weight when completing reps with good form and log weights (hypertrophy, strength)
+    - Stop Sunday sprints, rest instead (strength)
+    - Eat carbs (nutrition, strength)
+    - 30 sets to 20, add 6 sets of calf raises (hypertrophy, strength)
+  
+What it didnt catch: programs are missed
+
+Run 2 (with server):
+- Biggest problems are 45g of protein and weights dont go up
+- All coaches agree dont start over, 45g of protein is way too low, carbs under 50g dont fit this much training, 195 by end of month is unlikely, check marks arent enough to log
+- Proposed changes (summarized):
+    - Get protein to about 130g a day and spread out (nutrition, strength)
+    - Add weight when every rep is done with good form (strength)
+    - Make sunday a full rest day (strength)
+    - Eat carbs by swapping some of oil, butter, and mayo (nutrition, strength)
+    - Reschedule missed lifts and log the work (strength, hypertrophy)
+ 
+  What it didnt catch: nothing, caught all flaws
+ 
+Run 3 (without server, plain prompt):
+- 45g of protein is too low. aim for 130-165g a day spread over 4 meals
+- low carbs doesnt work for this training.
+- Zero rest days, make sundays off
+- Nothing progresses. When you hit every set and rep with good form, progress
+- Too much back, gaps in other places. drop to 20 and add calf raises, nordics, neck work
+- Missed lifts and tracking. Make up missed lifts and log weights and reps
+- Weight goal: dont rush to hit 195 in 12 weeks, will take longer
+
+- What it didn't catch: nothing, caught all flaws
+
+Verdict: It caught the majority of the flaws, except for the missed programs one in the first run. I will change the strength coach profile to include a question on whether the person shows up to their sessions consistently, and if not, are they doing something to make up for it?
+
+
 
