@@ -1,3 +1,7 @@
+**This is my research and progress tracker**
+
+---------------------------------------------------
+
 Research before building: 
 
 **What is MCP (Model Context Protocol):**
