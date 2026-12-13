@@ -85,7 +85,8 @@ https://www.anthropic.com/research/building-effective-agents
 
 -------------------------------------------------------
 
-Building:
+**Building:**
+
 - created the pyproject.toml file (configuration file, stores metadata, dependencies, etc)
 - installed MCP Python SDK (Python library for building servers and clients that use MCP)
 - created server.py (backend entry point for Python app, gets network requests from client and sends back response)
@@ -93,7 +94,15 @@ Building:
 Resources:
 https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server 
 
+coach profiles:
 - wrote three coach profiles in json using claude-written schema, asking claude code to analyze research papers and draft the schema for each one.
 - each file for each coach includes id, name, lens, source, principles, questions, red flags, and how to critque.
 - Used json files so that others can edit them too, such as the coaches themselves if they want to change anything
 - If a coach is added later, that just means adding another file
+
+Added tools:
+- added list_coaches get_coach tools and load_coaches function
+- load_coaches: reads each coach profile into a dict and returns the dict. The keys are string ids and the values are dict profiles. 
+- list_coaches: lists the coaches and returns a list of dicts
+- get_coach: gets one specific coaches full profile. Throws error if invalid coach.
+
