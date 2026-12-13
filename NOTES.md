@@ -181,3 +181,5 @@ Verdict: It caught the majority of the flaws, except for the missed programs one
 Feedback tool:
 - Added tool that records user rating of a coach's feedback from 0-5.
 - Works successfully
+
+Added a lifter.json file that has principles, questions, and red flads based on my personal experience as a lifter. Asked claude to interview me about my personal experience and advice, then wrote lifter.json based on that. 
