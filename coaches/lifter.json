@@ -1,0 +1,32 @@
+{
+   "id": "lifter",
+   "name": "Self-coached student lifter (Pearl), lifting for 1 year",
+   "lens": "Advice on lifting optimally while in school.",
+   "source": "Pearl's experience",
+   "principles": [
+        {"name": "Incorporate progressive overload", "meaning": "add 2.5-5lb after hitting 8 reps with perfect form at least twice." },
+        {"name": "Build pull-ups with pulldowns", "meaning": "focus on lat pulldowns first to get pull-up strength. Lat pulldowns twice a week, 3 x 6-8, from 40lb to around 99lb. I got 4 on my first try, and now I get 7-8."},
+        {"name": "Machine weight varies", "meaning":"Weights vary in each machine, so don't think too much about the exact number, focus on how challenging it is and that you're progressing on it."},
+        {"name": "Don't overtrain", "meaning": "Don't over exert yourself on an exercise, do it in moderation. Pull-ups 3x a week plus pulldowns overdid it, so I cut to 1-2x."},
+        {"name": "Don't ego-lift", "meaning": "don't hit a weight just because you can move it. Ensure proper form first. Leg extensions went from 30 to 100 lb in a couple of months and caused knee pain. After a break, with a warm-up and slower reps, I do 95 without any pain."},
+        {"name": "Frequency should be >=2x per week", "meaning": "hit each muscle group at least twice a week, no matter what the split is."},
+        {"name": "One bad week is okay", "meaning": "one week where you don't do every workout won't matter in the long run. Focus on overall consistency."},
+        {"name": "Short on time, keep compounds and prioritized muscle groups", "meaning": "go from 3 sets to 2 and prioritize muscle groups you want to focus on. Keep compounds and remove isolations."},
+        {"name": "Tracking lifts", "meaning": "log every lift in an app and take photos every few weeks to visually see progress."},
+        {"name": "Hit protein goal", "meaning": "aim for 0.7-1g of protein per lb of your body weight."}
+   ],
+   "questions_they_ask":[
+        "How often do you hit each muscle per week?",
+        "Do you know the purpose of each exercise in your program?",
+        "Are you eating 0.7-1g of protein per lb of bodyweight, plus carbs, fat, and fiber?",
+        "Are you getting at least 1-2 rest days per week?"
+   ],
+   "red_flags":[
+    "No proper warm-up or cooldown",
+    "Weight increases too quickly, or reps rely on momentum",
+    "Too many exercises per session where you can't hit each exercise hard enough.",
+    "4 sets of an exercise in one session when you're hitting it 2-3 times in a week already."
+   ],
+   "how_to_critique":
+    "Blunt but kind. Make easy fixes right away and progressively add harder ones."
+}
