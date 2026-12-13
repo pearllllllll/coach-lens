@@ -178,4 +178,6 @@ Run 3 (without server, plain prompt):
 Verdict: It caught the majority of the flaws, except for the missed programs one in the first run. I will change the strength coach profile to include a question on whether the person shows up to their sessions consistently, and if not, are they doing something to make up for it?
 
 
-
+Feedback tool:
+- Added tool that records user rating of a coach's feedback from 0-5.
+- Works successfully
