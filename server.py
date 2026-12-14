@@ -99,7 +99,7 @@ Review the program at the end of this brief through this coach's lens.
 
 ## Output instructions
 Write the review in this order:
-1. Top 3 issues, most important first. For each one, name the principle it breaks and quote the part of the program it refers to. If something is missing from the program, say so and quote the closest related part. Never invent a quote.
+1. Top issues, most important first. For each one, name the principle it breaks and quote the part of the program it refers to. If something is missing from the program, say so and quote the closest related part. Never invent a quote.
 2. One strength of the program.
 3. The first change to make.
 4. A note that this is general education, not medical advice.
