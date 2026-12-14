@@ -50,7 +50,7 @@ uv sync
 claude mcp add coach-lens -- uv --directory "$(pwd)" run server.py
 ```
 
-Start Claude Code in the same folder and try:
+Start Claude Code in the same folder (by typing 'claude' in the terminal) and try:
 
 > Review examples/program.md with the strength, hypertrophy, and nutrition coaches. Tell me where they agree, where they disagree, and what to change first.
 
