@@ -1,6 +1,6 @@
 # coach-lens
 
-An MCP server that lets AI agents review training programs through coaching principles (strength, hypertrophy, nutrition).
+An MCP server that lets AI agents review training programs through coaching principles (strength, hypertrophy, nutrition, and lifter (my own personal advice and opinions).
 
 ## Demo
 
