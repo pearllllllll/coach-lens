@@ -221,7 +221,29 @@ Add README
 
 ------------------------------------------------------------
 
-**After**
+**After building**
+
+What I learned:
+- I learned that the server creates the brief, and the agent does the reasoning, returning a human-readable review. 
+- I learned how to get information (3 coaches principles) and structure it in a json file so the server can refer to it and send it to the agent to produce a result
+- I learned how to utilize claude code to help me write the tools and understand what each line does
+
+Challenges: 
+- Getting started. Being new to this made it daunting for me, but once I actually started, it was really fun to build something from scratch that accomplishes a goal. It was difficult to know where to being, never having done it before, so having claude help me was very useful
+
+What the test evaluation showed me: 
+- On 8 deliberate flaws, the panel caught 7 in the first run, and all in the second. A plain prompt without the panel caught all of the flaws, so they were both pretty close.
+- This shows that Claude already knows the coaching principles, so only including public sources doesn't add much.
+- So, the value should come from information that isn't available online, like my own lifting advice.
+- Next, I would probably add profiles that are built from actual coach interviews
+
+Future plans:
+- I would like to build profiles from actual interviews with real coaches, to bring in advice and information that's not yet seen before
+- Use the record_feedback ratings to improve the profiles
+- I would also like to build a new mcp server that accomplishes a different goal and write all of the files completely from scratch, now that I have a good idea of how to create it and test it.
+  
+
+
 
 
 
