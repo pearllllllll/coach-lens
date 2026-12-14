@@ -6,6 +6,8 @@ An MCP server that lets AI agents review training programs through coaching prin
 
 Demo Link: https://youtube.com/shorts/C-KOte-_qm8?feature=share 
 
+Example of synthesis:
+
 <img width="754" height="758" alt="Screenshot 2026-12-13 at 10 10 41 PM" src="https://github.com/user-attachments/assets/23b8ae2d-871a-4c88-a974-0fb888a380ed" />
 
 <img width="744" height="737" alt="Screenshot 2026-12-13 at 10 10 53 PM" src="https://github.com/user-attachments/assets/bcb58766-d8e8-4a86-879e-ff9d3ad353a8" />
