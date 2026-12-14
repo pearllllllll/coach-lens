@@ -52,7 +52,7 @@ claude mcp add coach-lens -- uv --directory "$(pwd)" run server.py
 
 Start Claude Code in the same folder (by typing 'claude' in the terminal) and try:
 
-> Review examples/program.md with the strength, hypertrophy, and nutrition coaches. Tell me where they agree, where they disagree, and what to change first.
+> Ues the coach-lens MCP tools, evaluate examples/program.md with the strength, hypertrophy, nutrition, and lifter coaches. Tell me where they agree, where they disagree, and what to change first.
 
 To add a coach, put another JSON file in `coaches/` with the same fields as the existing ones. No code changes are needed.
 
