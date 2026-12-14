@@ -4,7 +4,7 @@ An MCP server that lets AI agents review training programs through coaching prin
 
 ## Demo
 
-Demo Link: https://youtube.com/shorts/C-KOte-_qm8?feature=share 
+Demo Link: https://youtube.com/shorts/6PDa-uJqw3o?feature=share  
 
 Example of synthesis:
 
