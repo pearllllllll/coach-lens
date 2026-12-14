@@ -183,3 +183,33 @@ Feedback tool:
 - Works successfully
 
 Added a lifter.json file that has principles, questions, and red flads based on my personal experience as a lifter. Asked claude to interview me about my personal experience and advice, then wrote lifter.json based on that. 
+
+To test lifter.json:
+- created another sample program with deliberate flaws: student_program.md and ran the lifter coach profile.
+- flaws:
+  - leg extension went from 40->100 in 6 weeks.
+  - pullups and pulldowns 3x a week. negatives getting worse, sore elbows
+  - 9 exercises x 4 sets on every pull day
+  - legs only once a week even though glutes are goal
+  - no rest days
+  - no warm up or cool down
+  - skip hip thrust and rdl when short on time, keeps isolations
+  - restarts whole program after bad week
+  - panics over different gyms pulldown machine
+  - tracks weights in head and only checks progress in mirror
+  - 65g of protein at 130 lb.
+ 
+Flaws it caught:
+- dont ego lift, light weight and slow reps
+- dont overtrain, cut down pull 
+- build pull ups with pulldowns
+- frequencey should be at least twice a week, especially if a muscle group is your main goal
+- hit protein goal, aim for 91-130g
+- if short on time, keep compounds and skip isolations
+- do a proper warm up
+- know what each exercise's purpose is
+- machine weight varies in different gyms, so dont worry about that. match effort
+- one bad week is okay, dont restart. continue where you left off
+- track lifts and take photos
+
+It caught every flaw!
