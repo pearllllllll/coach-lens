@@ -1,1 +1,93 @@
 # coach-lens
+
+An MCP server that lets AI agents review training programs through coaching principles (strength, hypertrophy, nutrition).
+
+## Demo
+
+add video link
+add screenshot
+
+Video and screenshot coming soon.
+
+## Why
+
+I created this because when you try to get fitness advice, it’s very generic and not thoroughly evaluated. A program should be judged against specific principles: which ones it follows, which ones it breaks, and what to fix. This way, each program is judged against the same principles, and you can check the advice against the source (provided below).
+
+## How it works
+
+```
+you -> host (ex. Claude Code) -> coach-lens server -> coaches/*.json
+       writes the review      <-  returns a brief
+```
+
+1. You give the host a training program and ask for a review. You can choose only one coach to evaluate it, or all of them. 
+2. The agent calls `consult_coach` once per coach. The calls don't depend on each other, so they can run in parallel.
+3. For each call, the server reads that coach's profile and returns a brief: the coach's principles, questions, red flags, output instructions, and your program.
+4. The agent writes a review from each brief. You might get separate reviews or one combined review, so say which one you want in your prompt. 
+
+| Tool | What it does |
+|---|---|
+| `list_coaches` | Lists each coach's id, name, and lens |
+| `get_coach` | Returns one coach's full profile |
+| `consult_coach` | Returns a brief for reviewing a program through one coach's lens |
+| `record_feedback` | Saves your 1-5 rating of a review, with an optional note |
+
+| Coach id | Based on |
+|---|---|
+| `strength` | Mark Rippetoe's writing on novice linear progression |
+| `hypertrophy` | Research by Brad Schoenfeld and co-authors on weekly training volume |
+| `nutrition` | The ISSN position stand on protein and exercise |
+| `lifter` | My own experience from one year of lifting as a student |
+
+## Quickstart
+
+You need Python 3.13 or later, [uv](https://docs.astral.sh/uv/), and [Claude Code](https://claude.com/claude-code).
+
+```bash
+git clone https://github.com/pearllllllll/coach-lens.git
+cd coach-lens
+uv sync
+claude mcp add coach-lens -- uv --directory "$(pwd)" run server.py
+```
+
+Start Claude Code in the same folder and try:
+
+> Review examples/program.md with the strength, hypertrophy, and nutrition coaches. Tell me where they agree, where they disagree, and what to change first.
+
+To add a coach, put another JSON file in `coaches/` with the same fields as the existing ones. No code changes are needed.
+
+## Design decisions
+
+- **Coaches are data, not code.** Each coach is a JSON file, so people who don't write code, including the coaches themselves, can edit one. A principle is what the coach believes, a question is how they check it, and a red flag is a sign that it is being broken.
+- **The server returns a brief, and the agent does the reasoning.** The server never calls an LLM. The host already is one, and adding a second would make the system hard to follow and debug.
+- **Errors tell the model what to do next.** Tools raise `ToolError` with a message the model can act on. For example, an unknown coach id returns the list of valid ids.
+- **Feedback is stored as JSONL.** Each rating is one line added to `feedback.jsonl`, so saving one never rewrites earlier ones. The file stays on your machine and is ignored by git. 
+
+## Results
+
+I wrote a sample program, [examples/program.md](examples/program.md), with 8 planted flaws, such as the same weights every week, no rest days, and 45 g of protein a day. I then compared the three-coach panel (strength, hypertrophy, nutrition) with a plain prompt that didn't use the server.
+
+| Run | Flaws caught |
+|---|---|
+| Panel, run 1 | 7 of 8 (didn't catch the missed sessions) |
+| Panel, run 2 | 8 of 8 |
+| Plain prompt | 8 of 8 |
+
+The panel did not catch more flaws than the plain prompt. What it added was attribution: each proposed change was tied to the coaches who supported it. Because of the miss in run 1, I added a question about consistent attendance to the strength profile.
+
+I also tested the `lifter` coach alone on a second program, [examples/student_program.md](examples/student_program.md), with 11 planted flaws. It caught all 11. I didn't run a plain prompt on that one.
+
+These are a few runs on programs I wrote and scored myself, so they are a basic check, not a benchmark.
+
+## Limitations and next steps
+
+- The strength, hypertrophy, and nutrition profiles are inspired by published work. The people and organizations behind that work have not reviewed or endorsed them.
+- Reviews are general education, not medical advice.
+- Profiles are not versioned yet, so a rating doesn't record which version of a profile it was for.
+- Feedback is saved but not yet used to improve the profiles.
+
+## Credits
+
+- Mark Rippetoe, [The Novice Effect](https://startingstrength.com/contentfiles/novice_effect_rippetoe.pdf)
+- Brad Schoenfeld et al., [Dose-response relationship between weekly resistance training volume and increases in muscle mass: a systematic review and meta-analysis](https://www.researchgate.net/profile/Brad-Schoenfeld/publication/305455324_Dose-response_relationship_between_weekly_resistance_training_volume_and_increases_in_muscle_mass_A_systematic_review_and_meta-analysis/links/59dc0269458515e9ab4527d6/Dose-response-relationship-between-weekly-resistance-training-volume-and-increases-in-muscle-mass-A-systematic-review-and-meta-analysis.pdf)
+- International Society of Sports Nutrition, [Position stand: protein and exercise](https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/)
