@@ -243,6 +243,54 @@ Future plans:
 - I would also like to build a new mcp server that accomplishes a different goal and write all of the files completely from scratch, now that I have a good idea of how to create it and test it.
   
 
+-----------------------------------------
+***Version 2 - Adding On and Improving Coach lens***
+
+Currently, the server hands Claude instructions and trusts whatever comes back. 
+In Version 2, the server will also check the work. 
+
+First, background research:
+
+**pytest**: framework that makes it easy to write small, readable tests
+  - assert: checks whether the condition is true or false.
+  - AssertionError: error thrown when an assertion evaluates to false. it tells you what to fix in your code
+
+**pydantic**: python library for data validation and parsing. Makes sure that data/information matches the format and types you expect before your code uses it
+    - Basic Model Usage:
+        - from pydantic import BaseModel
+          class User(BaseModel):
+              id: int
+              name: str = "pearl t"
+    - Error handling: pydantic will raise a ValidationError exception whenever it finds an error in the data. only a single exception will be raised, no matter how many errors were found. that one error will have info about all the errors and how they happened
+
+**MCP Python SDK Testing**: 
+- async: defines asynchronous function
+- await: pauses your function until the SDK's API request finishes
+
+**Evals for AI Agents**:
+- an evaluation (eval) is a test for an AI system. You give an AI an input, then apply grading logic to its output to measure success.
+- single turn evaluations: a prompt, response, and grading logic
+
+agent evaluatiions: agents use tools across many turns, modifying state and adapting as they go. Models can also find solutions that pass the limits of the evals. So, it could find a better solution even though it 'fails' the evaluation.
+    - task (problem/test case): single test with defined inputs and success criteria
+    - trial: each attempt at a task. run multiple trials for more consistent output
+    - grader: logic that scores some aspect of the agent's performance. can have multiple graders, each with multiple assertions
+    - transcript (trace/trajectory): complete record of a trial (including outputs, tool calls, reasoning, intermediate results, etc)
+    - outcome: final state in the environment at the end of the trial
+    - evaluation harness: runs evals end to end. provides instructions and tools, runs tasks, records all the steps, grades outputs, and combines results
+    - agent harness (scaffold): system that enables a model to act as an agent
+    - evaluation suite: collection of tasks designed to measure capabilities or behaviors
+
+resources:
+https://www.youtube.com/watch?v=EgpLj86ZHFQ 
+https://pydantic.dev/docs/validation/latest/concepts/models/ 
+https://py.sdk.modelcontextprotocol.io/get-started/testing/#basic-usage 
+https://www.anthropic.com/research/demystifying-evals-for-ai-agents 
+
+
+
+
+
 
 
 
