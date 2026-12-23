@@ -294,6 +294,10 @@ Now, I'm going to test the four current tools
 
 wrote first test: test_list_coaches to make sure that list_coaches lists exactly every coach in the load_coaches dict, no more and no less
 
+wrote second test = test_get_coaches to make sure that get_coach gets the correct id
+
+wrote third test = test_get_coaches_invalid_ID to make sure that it returns an error with an invalid id
+
 
 
 
