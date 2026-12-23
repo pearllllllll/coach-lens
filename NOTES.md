@@ -288,9 +288,11 @@ https://py.sdk.modelcontextprotocol.io/get-started/testing/#basic-usage
 https://www.anthropic.com/research/demystifying-evals-for-ai-agents 
 
 
+Now, I'm going to test the four current tools
 
+- ran uv add --dev pytest
 
-
+wrote first test: test_list_coaches to make sure that list_coaches lists exactly every coach in the load_coaches dict, no more and no less
 
 
 
