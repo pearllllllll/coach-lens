@@ -292,12 +292,21 @@ Now, I'm going to test the four current tools
 
 - ran uv add --dev pytest
 
-wrote first test: test_list_coaches to make sure that list_coaches lists exactly every coach in the load_coaches dict, no more and no less
+first test: test_list_coaches to make sure that list_coaches lists exactly every coach in the load_coaches dict, no more and no less
 
-wrote second test = test_get_coaches to make sure that get_coach gets the correct id
+second test = test_get_coaches to make sure that get_coach gets the correct id
 
-wrote third test = test_get_coaches_invalid_ID to make sure that it returns an error with an invalid id
+third test = test_get_coaches_invalid_ID to make sure that it returns an error with an invalid id
 
+fourth test = test_consult_coaches_has_program to make sure that the brief includes the program
+
+fifth test = test_consult_coach_has_principles to make sure that the brief has all the principles
+
+sixth test = test_consult_coach_empty_program to make sure it raises an error when program is empty
+
+seventh test = test_record_feedback_saves_text(tmp_path, monkeypatch) to make sure that record feedback actually stores the feedback and stores the test feedback in a separate file
+
+eigth test = test_record_feedback_invalid_rating to make sure that it raises an error with an invalid rating
 
 
 
