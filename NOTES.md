@@ -308,5 +308,6 @@ seventh test = test_record_feedback_saves_text(tmp_path, monkeypatch) to make su
 
 eigth test = test_record_feedback_invalid_rating to make sure that it raises an error with an invalid rating
 
+Since the tests only run when I manually run them, im going to set up continuous integration in github actions
 
 
