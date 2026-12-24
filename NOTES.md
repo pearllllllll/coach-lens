@@ -310,4 +310,42 @@ eigth test = test_record_feedback_invalid_rating to make sure that it raises an 
 
 Since the tests only run when I manually run them, im going to set up continuous integration in github actions
 
+Added CI, so tests will run every time now
+
+
+Next step: pydantic models
+
+pydantic model - defines a strict data structure using python type hints. enforces the types at runtime, automatically validating and converting data
+
+checks:
+- sets per muscle
+- muscles that never get trained
+- rest days
+- progression (how the lifts get harder over time)
+- protein based on bodyweight
+
+these are the main checks (for now) because they have definite answers and we can put mistakes on purpose to test it. 
+
+model outline: 
+
+Program
+* body weight: number
+* how long: number
+* protein: number
+
+
+
+Day: text
+what im doing on that day: text
+
+exercise:
+exercise name: text
+main muslce; text
+sets: number
+reps: text?
+weight: number or blank value for bodyweight exercises
+
+
+this is how im dividing each muscle group: ["lats", "upper back", "rear delts", "lower back", "side delts", "front delts", "chest", "triceps", "biceps", "forearm", "core", "quads", "glutes", "hamstrings", "calves"]
+
 
